@@ -1,0 +1,17 @@
+{
+  "name": "language-tructura",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @lt/shared && npm run build -w @lt/backend && npm run build -w @lt/frontend",
+    "dev": "concurrently \"npm run dev -w @lt/backend\" \"npm run dev -w @lt/frontend\"",
+    "test": "npm run test -w @lt/backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
